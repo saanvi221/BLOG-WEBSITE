@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyBlog</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- CUSTOM CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a class="navbar-brand fw-bold">MyBlog</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse justify-content-end" id="navMenu">
+<ul class="navbar-nav align-items-center">
+
+<li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+<li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+<li class="nav-item"><a href="#blogs" class="nav-link">Blogs</a></li>
+<li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+
+<li class="nav-item ms-3">
+<a href="/login" class="btn btn-outline-light btn-sm">Admin</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="hero">
+
+<div class="container hero-content">
+
+<div class="hero-glass text-center">
+
+<h1 class="hero-title">
+<span id="typing-text"></span>
+</h1>
+
+<p class="hero-subtitle">
+Discover amazing blogs, learn new skills, and grow every day.
+</p>
+
+<div class="hero-buttons mt-4">
+<a href="#blogs" class="btn btn-primary">Explore Blogs</a>
+<a href="#about" class="btn btn-outline-light ms-2">Learn More</a>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about-section">
+<div class="container">
+
+<div class="about-box">
+<div class="row align-items-center">
+
+<!-- TEXT -->
+<div class="col-md-6 about-content">
+<h2>About MyBlog</h2>
+
+<p>
+MyBlog is a modern blogging platform where you can explore useful articles across multiple categories.
+</p>
+
+<p>
+We aim to make learning simple, fast, and accessible for everyone.
+</p>
+
+<a href="#blogs" class="btn btn-primary mt-3">Explore Blogs</a>
+</div>
+
+<!-- IMAGE -->
+<div class="col-md-6 text-center">
+<img src="{{ url_for('static', filename='uploads/image3.jpg') }}" class="about-img">
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ================= EXPLORE ================= -->
+<section class="explore-section">
+<div class="container">
+
+<h2 class="text-center mb-4">Explore Blogs</h2>
+
+<!-- SEARCH -->
+<div class="search-box mb-4">
+<input type="text" id="searchBlog" placeholder="Search blogs...">
+</div>
+
+<!-- CATEGORY SCROLL -->
+<div class="category-scroll">
+
+<a href="/" class="category-btn active">All</a>
+
+{% for c in categories %}
+<a href="/?category={{ c[0] }}" class="category-btn">
+{{ c[0] }}
+</a>
+{% endfor %}
+
+</div>
+
+</div>
+</section>
+
+<!-- ================= BLOGS ================= -->
+<section id="blogs">
+<div class="container">
+
+<h2 class="text-center mb-5">Latest Blogs</h2>
+
+<div class="row g-4">
+
+{% for blog in blogs %}
+<div class="col-md-4 blog-card {% if loop.index > 5 %}extra-blog d-none{% endif %}">
+
+<div class="card">
+
+{% if blog.image %}
+<img src="{{ url_for('static', filename='uploads/' + blog.image) }}">
+{% endif %}
+
+<div class="card-body">
+
+<span class="badge bg-dark">{{ blog.category }}</span>
+
+<h5>{{ blog.title }}</h5>
+
+<p class="text-muted small">
+{{ blog.created_at.strftime('%d %b %Y, %I:%M %p') }}
+</p>
+
+<p>{{ blog.content[:80] }}...</p>
+
+<a href="/blog/{{ blog.id }}" class="btn btn-dark btn-sm">Read More</a>
+
+</div>
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- SHOW MORE -->
+<div class="text-center mt-4">
+<button id="showMoreBtn" class="btn btn-primary">Show All Blogs</button>
+</div>
+
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+<div class="container">
+
+<h2 class="text-center mb-4">FEEDBACK SECTION</h2>
+
+<form action="/contact" method="POST" class="w-50 mx-auto">
+
+<input name="name" class="form-control mb-3" placeholder="Name" required>
+<input name="email" type="email" class="form-control mb-3" placeholder="Email" required>
+<textarea name="message" class="form-control mb-3" placeholder="Message" required></textarea>
+
+<button class="btn btn-primary w-100">Send Feedback</button>
+
+</form>
+
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="text-center mt-5">
+
+<div class="container">
+
+<p class="mb-1">© 2026 MyBlog |All rights reserved |  Made By SM</p>
+
+</div>
+
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
